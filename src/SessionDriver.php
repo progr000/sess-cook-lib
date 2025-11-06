@@ -103,11 +103,12 @@ class SessionDriver
 
     /**
      * Clear whole session-container
-     * @return void
+     * @return bool
      */
     public function clear()
     {
         unset($_SESSION[$this->container]);
+        return !isset($_SESSION[$this->container]);
     }
 
     /**
